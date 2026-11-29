@@ -16,9 +16,6 @@ namespace H1Emu_Launcher.SteamFramePages
         {
             InitializeComponent();
 
-            // Adds the correct language file to the resource dictionary and then loads it
-            Resources.MergedDictionaries.Add(Classes.SetLanguageFile.LoadFile());
-
             loadingAnimation = FindResource("LoadingIconAnimation") as Storyboard;
 
             switch (twoFacInstruction)

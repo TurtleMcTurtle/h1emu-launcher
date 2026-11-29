@@ -24,18 +24,7 @@ namespace H1Emu_Launcher.SteamFramePages
         {
             InitializeComponent();
 
-            // Adds the correct language file to the resource dictionary and then loads it
-            Resources.MergedDictionaries.Clear();
-            Resources.MergedDictionaries.Add(SetLanguageFile.LoadFile());
-
             loadingAnimation = FindResource("LoadingIconAnimation") as Storyboard;
-        }
-
-        public void UpdateLang()
-        {
-            // Adds the correct language file to the resource dictionary and then loads it
-            Resources.MergedDictionaries.Clear();
-            Resources.MergedDictionaries.Add(SetLanguageFile.LoadFile());
         }
 
         private void PasswordBoxKeyDown(object sender, KeyEventArgs e)
@@ -92,6 +81,18 @@ namespace H1Emu_Launcher.SteamFramePages
             string username = null;
             string password = null;
 
+            // Play stays disabled until setup ends, because finishing it changes the game folder
+            bool isStarted = false;
+            Dispatcher.Invoke(new Action(delegate
+            {
+                isStarted = LauncherWindow.launcherInstance.TryStartDownload();
+            }));
+
+            if (!isStarted)
+                return;
+
+            bool isGameReady = false;
+
             string[] args = gameInfo.Split(' ');
 
             uint appId = GetParameter(args, "-app", ContentDownloader.INVALID_APP_ID);
@@ -128,10 +129,18 @@ namespace H1Emu_Launcher.SteamFramePages
                 SelectLocation:
                     bool result = true;
                     bool returnToLogin = false;
+                    bool isExistingInstall = false;
                     string selectedDirectory = string.Empty;
 
                     Dispatcher.Invoke(new Action(delegate
                     {
+                        // Use the download location if one was already selected, otherwise ask for a folder
+                        if (LauncherWindow.launcherInstance.DownloadFolder != null)
+                        {
+                            selectedDirectory = LauncherWindow.launcherInstance.DownloadFolder;
+                            return;
+                        }
+
                         OpenFolderDialog ofd = new()
                         {
                             Title = FindResource("item51").ToString()
@@ -150,14 +159,13 @@ namespace H1Emu_Launcher.SteamFramePages
                         }
                         else
                         {
-                            if (Directory.GetFileSystemEntries(ofd.FolderName).Length != 0)
+                            // A folder that already holds the supported version is used as it is
+                            isExistingInstall = GameInstall.IsGameFolder(ofd.FolderName);
+
+                            if (!isExistingInstall && !LauncherWindow.launcherInstance.ConfirmDownloadFolder(ofd.FolderName))
                             {
-                                MessageBoxResult mbr = CustomMessageBox.Show(FindResource("item89").ToString().Replace("\\n\\n", Environment.NewLine + Environment.NewLine), LauncherWindow.launcherInstance, false, true, true);
-                                if (mbr != MessageBoxResult.Yes)
-                                {
-                                    result = false;
-                                    return;
-                                }
+                                result = false;
+                                return;
                             }
 
                             selectedDirectory = ofd.FolderName;
@@ -169,50 +177,52 @@ namespace H1Emu_Launcher.SteamFramePages
                     else if (returnToLogin)
                         return;
 
-                    ContentDownloader.DEFAULT_DOWNLOAD_DIR = selectedDirectory;
-
-                    foreach (ulong manifestId in manifestIdList)
+                    if (!isExistingInstall)
                     {
-                        if (manifestId == 8395659676467739522)
-                            version = "2016";
+                        ContentDownloader.DEFAULT_DOWNLOAD_DIR = selectedDirectory;
+
+                        foreach (ulong manifestId in manifestIdList)
+                        {
+                            if (manifestId == 8395659676467739522)
+                                version = "2016";
+                        }
+
+                        Dispatcher.Invoke(new Action(delegate
+                        {
+                            LauncherWindow.launcherInstance.steamFramePanel.Navigate(new Uri("..\\SteamFramePages\\DownloadStatus.xaml", UriKind.Relative));
+                        }));
+
+                        do { }
+                        while (DownloadStatus.downloadStatusInstance == null);
+
+                        Dispatcher.Invoke(new Action(delegate
+                        {
+                            DownloadStatus.downloadStatusInstance.gameDownloadText.Text = $"{version}:";
+                            DownloadStatus.downloadStatusInstance.downloadProgressText.Text = "Processing...";
+                            LauncherWindow.launcherInstance.taskbarIcon.ProgressState = System.Windows.Shell.TaskbarItemProgressState.Normal;
+                        }));
+
+                        GameInstall.MarkDownloadStarted(selectedDirectory);
+                        ContentDownloader.downloadSpeedTimer.Start();
+                        await ContentDownloader.DownloadAppAsync(appId, depotManifestIds, "Public", null, null, null, false, false).ConfigureAwait(false);
+
+                        if (Directory.Exists($"{selectedDirectory}\\DepotDownloader"))
+                            Directory.Delete($"{selectedDirectory}\\DepotDownloader", true);
+
+                        GameInstall.MarkDownloadFinished(selectedDirectory);
                     }
 
                     Dispatcher.Invoke(new Action(delegate
                     {
-                        LauncherWindow.launcherInstance.steamFramePanel.Navigate(new Uri("..\\SteamFramePages\\DownloadStatus.xaml", UriKind.Relative));
-                    }));
-
-                    do { }
-                    while (DownloadStatus.downloadStatusInstance == null);
-
-                    Dispatcher.Invoke(new Action(delegate
-                    {
-                        DownloadStatus.downloadStatusInstance.gameDownloadText.Text = $"{version}:";
-                        DownloadStatus.downloadStatusInstance.downloadProgressText.Text = "Processing...";
-                        LauncherWindow.launcherInstance.taskbarIcon.ProgressState = System.Windows.Shell.TaskbarItemProgressState.Normal;
-                    }));
-
-                    ContentDownloader.downloadSpeedTimer.Start();
-                    await ContentDownloader.DownloadAppAsync(appId, depotManifestIds, "Public", null, null, null, false, false).ConfigureAwait(false);
-
-                    Properties.Settings.Default.activeDirectory = ContentDownloader.DEFAULT_DOWNLOAD_DIR;
-                    Properties.Settings.Default.Save();
-
-                    if (Directory.Exists($"{Properties.Settings.Default.activeDirectory}\\DepotDownloader"))
-                        Directory.Delete($"{Properties.Settings.Default.activeDirectory}\\DepotDownloader", true);
-
-                    Dispatcher.Invoke(new Action(delegate
-                    {
+                        LauncherWindow.launcherInstance.SaveGameFolder(selectedDirectory);
                         LauncherWindow.launcherInstance.taskbarIcon.ProgressState = System.Windows.Shell.TaskbarItemProgressState.None;
-                        LauncherWindow.launcherInstance.steamFramePanel.Navigate(new Uri("..\\SteamFramePages\\DownloadComplete.xaml", UriKind.Relative));
+                        LauncherWindow.launcherInstance.steamFramePanel.Navigate(new Uri("..\\SteamFramePages\\Login.xaml", UriKind.Relative));
                         loadingAnimation.Stop();
                         loadingIcon.Visibility = Visibility.Hidden;
                         loginEnterButton.Visibility = Visibility.Visible;
-                        LauncherWindow.launcherInstance.directoryBox.Text = Properties.Settings.Default.activeDirectory;
-                        LauncherWindow.launcherInstance.CheckGameVersionAndPath(LauncherWindow.launcherInstance, false, true);
-                        UpdateLang();
-                        CustomMessageBox.Show($"{FindResource("item37")} {version}.", LauncherWindow.launcherInstance);
                     }));
+
+                    isGameReady = true;
                 }
                 else
                 {
@@ -231,7 +241,6 @@ namespace H1Emu_Launcher.SteamFramePages
                 Dispatcher.Invoke(new Action(delegate
                 {
                     BackToLogin();
-                    UpdateLang();
                     CustomMessageBox.Show($"{FindResource("item38")} {version}.", LauncherWindow.launcherInstance);
                 }));
             }
@@ -240,7 +249,6 @@ namespace H1Emu_Launcher.SteamFramePages
                 Dispatcher.Invoke(new Action(delegate
                 {
                     BackToLogin();
-                    UpdateLang();
                     if (ex.Message.Contains("is not available from this account."))
                         CustomMessageBox.Show($"{FindResource("item39")} \"{ex.Message}\".\n\n{FindResource("item15")}", LauncherWindow.launcherInstance);
                     else
@@ -252,7 +260,6 @@ namespace H1Emu_Launcher.SteamFramePages
                 Dispatcher.Invoke(new Action(delegate
                 {
                     BackToLogin();
-                    UpdateLang();
                     CustomMessageBox.Show($"{FindResource("item40")} \"{exc.Message}\".", LauncherWindow.launcherInstance);
                 }));
             }
@@ -268,6 +275,15 @@ namespace H1Emu_Launcher.SteamFramePages
 
                 if (AccountSettingsStore.Instance != null)
                     AccountSettingsStore.Instance = null;
+
+                Dispatcher.Invoke(new Action(delegate
+                {
+                    LauncherWindow.launcherInstance.EndDownload();
+
+                    // Setup is finished, so patch and launch straight away
+                    if (isGameReady)
+                        LauncherWindow.launcherInstance.StartGame();
+                }));
             }
         }
 

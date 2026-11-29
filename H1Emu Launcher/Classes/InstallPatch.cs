@@ -16,6 +16,15 @@ namespace H1Emu_Launcher.Classes
 {
     class InstallPatchClass
     {
+        private static readonly HttpClient httpClient = CreateHttpClient();
+
+        private static HttpClient CreateHttpClient()
+        {
+            HttpClient client = new() { Timeout = TimeSpan.FromMinutes(5) };
+            client.DefaultRequestHeaders.Add("User-Agent", "d-fens HttpClient");
+            return client;
+        }
+
         public static async Task<bool> InstallPatch()
         {
             try
@@ -53,19 +62,8 @@ namespace H1Emu_Launcher.Classes
                     File.WriteAllBytes($"{Properties.Settings.Default.activeDirectory}\\Locale\\Locales.zip", Properties.Resources.Locales);
                     ZipFile.ExtractToDirectory($"{Properties.Settings.Default.activeDirectory}\\Locale\\Locales.zip", $"{Properties.Settings.Default.activeDirectory}\\Locale", true);
 
-                    // Get the download URL for the selected asset pack
-                    string assetPackJsonURL = string.Empty;
-
-                    if (Properties.Settings.Default.selectedAssetPack == 0)
-                        assetPackJsonURL = Info.OFFICIAL_ASSET_PACK;
-                    else
-                    {
-                        List<LauncherWindow.AssetPackList> assetPackJson = JsonSerializer.Deserialize<List<LauncherWindow.AssetPackList>>(File.ReadAllText(LauncherWindow.assetPacksJsonFile));
-                        assetPackJsonURL = assetPackJson[Properties.Settings.Default.selectedAssetPack - 2].AssetPackURL;
-                    }
-
                     // Query the asset pack JSON URL
-                    HttpResponseMessage response = await SplashWindow.httpClient.GetAsync(assetPackJsonURL, HttpCompletionOption.ResponseHeadersRead);
+                    HttpResponseMessage response = await httpClient.GetAsync(Info.ASSET_PACK_FEED, HttpCompletionOption.ResponseHeadersRead);
 
                     // Throw an exception if we didn't get the correct response, with the first letter in the message capitalised
                     if (response.StatusCode != HttpStatusCode.OK)
@@ -108,7 +106,7 @@ namespace H1Emu_Launcher.Classes
                             assetsNeedingDownload.Add(asset);
 
                             // Deserialise the JSON into an object
-                            HttpResponseMessage responseDownloadURL = await SplashWindow.httpClient.GetAsync(asset.url, HttpCompletionOption.ResponseHeadersRead);
+                            HttpResponseMessage responseDownloadURL = await httpClient.GetAsync(asset.url, HttpCompletionOption.ResponseHeadersRead);
 
                             // Throw an exception if we didn't get the correct response, with the first letter in the message capitalised
                             if (responseDownloadURL.StatusCode != HttpStatusCode.OK)
@@ -124,7 +122,7 @@ namespace H1Emu_Launcher.Classes
                     foreach (JsonEndPoints.AssetPackJson.Asset asset in assetsNeedingDownload)
                     {
                         // Deserialise the JSON into an object
-                        HttpResponseMessage responseDownloadURL = await SplashWindow.httpClient.GetAsync(asset.url, HttpCompletionOption.ResponseHeadersRead);
+                        HttpResponseMessage responseDownloadURL = await httpClient.GetAsync(asset.url, HttpCompletionOption.ResponseHeadersRead);
 
                         // Throw an exception if we didn't get the correct response, with the first letter in the message capitalised
                         if (responseDownloadURL.StatusCode != HttpStatusCode.OK)
@@ -196,14 +194,9 @@ namespace H1Emu_Launcher.Classes
             }
             catch (Exception e)
             {
-                if (LauncherWindow.launcherInstance.serverSelector.SelectedIndex != 1)
-                {
-                    LauncherWindow.launcherInstance.playButton.IsEnabled = true;
-                    LauncherWindow.launcherInstance.playButton.FontSize = 28;
-                    LauncherWindow.launcherInstance.playButton.SetResourceReference(Button.ContentProperty, "item8");
-                    LauncherWindow.launcherInstance.taskbarIcon.ProgressState = System.Windows.Shell.TaskbarItemProgressState.None;
-                }
-                
+                LauncherWindow.launcherInstance.playButton.FontSize = 28;
+                LauncherWindow.launcherInstance.taskbarIcon.ProgressState = System.Windows.Shell.TaskbarItemProgressState.None;
+
                 if (Properties.Settings.Default.gameVersionString == "22dec2016")
                     CustomMessageBox.Show($"{LauncherWindow.launcherInstance.FindResource("item96")}\n\n{e.Message}", LauncherWindow.launcherInstance);
                 return false;

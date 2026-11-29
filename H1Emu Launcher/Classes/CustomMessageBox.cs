@@ -7,7 +7,7 @@ namespace H1Emu_Launcher.Classes
     {
         public static MessageBoxResult buttonPressed = MessageBoxResult.OK;
 
-        public static MessageBoxResult Show(string text, Window owner = null, bool okButtonVisibility = true, bool yesButtonVisibility = false, bool noButtonVisibility = false, bool terminateH1Z1ButtonVisibility = false, bool discordLinkVisibility = false)
+        public static MessageBoxResult Show(string text, Window owner = null, bool okButtonVisibility = true, bool yesButtonVisibility = false, bool noButtonVisibility = false, bool terminateH1Z1ButtonVisibility = false)
         {
             buttonPressed = MessageBoxResult.OK;
             MessageBoxWindow customMessageBox = new();
@@ -25,9 +25,6 @@ namespace H1Emu_Launcher.Classes
             if (!okButtonVisibility)
                 customMessageBox.okButton.Visibility = Visibility.Collapsed;
 
-            if (discordLinkVisibility)
-                customMessageBox.discordInviteLink.Visibility = Visibility.Visible;
-
             if (owner != null && owner.IsVisible)
                 customMessageBox.Owner = owner;
             else
@@ -35,28 +32,6 @@ namespace H1Emu_Launcher.Classes
 
             SystemSounds.Beep.Play();
             customMessageBox.ShowDialog();
-
-            if (owner != null)
-                owner.Activate();
-
-            return buttonPressed;
-        }
-
-        public static MessageBoxResult InstallServerInline(string text, Window owner = null)
-        {
-            buttonPressed = MessageBoxResult.OK;
-            InstallServerInline installServerFilesMessageBox = new();
-            installServerFilesMessageBox.text.Text = text;
-
-            if (owner != null && owner.IsVisible)
-            {
-                installServerFilesMessageBox.Owner = owner;
-            }
-            else
-                installServerFilesMessageBox.WindowStartupLocation = WindowStartupLocation.CenterScreen;
-
-            SystemSounds.Beep.Play();
-            installServerFilesMessageBox.ShowDialog();
 
             if (owner != null)
                 owner.Activate();

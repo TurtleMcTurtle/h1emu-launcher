@@ -15,10 +15,6 @@ namespace H1Emu_Launcher
         {
             InitializeComponent();
             messageBoxInstance = this;
-
-            // Adds the correct language file to the resource dictionary and then loads it
-            Resources.MergedDictionaries.Clear();
-            Resources.MergedDictionaries.Add(SetLanguageFile.LoadFile());
         }
 
         private async void CloseH1Z1Click(object sender, RoutedEventArgs e)
@@ -33,9 +29,6 @@ namespace H1Emu_Launcher
                     if (Process.GetProcessesByName("h1z1").Length > 0)
                         goto WaitForGameClosure;
             });
-
-            // Check the game version again once the binary is free
-            LauncherWindow.launcherInstance.CheckGameVersionAndPath(LauncherWindow.launcherInstance, false, true);
 
             killH1Z1Button.IsEnabled = true;
             Topmost = true;
@@ -54,20 +47,6 @@ namespace H1Emu_Launcher
             CustomMessageBox.buttonPressed = MessageBoxResult.No;
             Topmost = true;
             Close();
-        }
-
-        private void DiscordInviteLinkCopy(object sender, RoutedEventArgs e)
-        {
-            Clipboard.SetText(Info.DISCORD_LINK);
-        }
-
-        private void DiscordInviteLinkClick(object sender, RoutedEventArgs e)
-        {
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = Info.DISCORD_LINK,
-                UseShellExecute = true
-            });
         }
 
         private void MoveMessageBoxWindow(object sender, MouseButtonEventArgs e)

@@ -38,118 +38,12 @@ namespace H1Emu_Launcher.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string latestServerVersion {
-            get {
-                return ((string)(this["latestServerVersion"]));
-            }
-            set {
-                this["latestServerVersion"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        public global::System.DateTime publishDate {
-            get {
-                return ((global::System.DateTime)(this["publishDate"]));
-            }
-            set {
-                this["publishDate"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string patchNotes {
-            get {
-                return ((string)(this["patchNotes"]));
-            }
-            set {
-                this["patchNotes"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0")]
-        public int language {
-            get {
-                return ((int)(this["language"]));
-            }
-            set {
-                this["language"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        public int lastServer {
-            get {
-                return ((int)(this["lastServer"]));
-            }
-            set {
-                this["lastServer"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
         public string sessionIdKey {
             get {
                 return ((string)(this["sessionIdKey"]));
             }
             set {
                 this["sessionIdKey"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool firstTimeUse {
-            get {
-                return ((bool)(this["firstTimeUse"]));
-            }
-            set {
-                this["firstTimeUse"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0")]
-        public int selectedAssetPack {
-            get {
-                return ((int)(this["selectedAssetPack"]));
-            }
-            set {
-                this["selectedAssetPack"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool imageCarouselVisibility {
-            get {
-                return ((bool)(this["imageCarouselVisibility"]));
-            }
-            set {
-                this["imageCarouselVisibility"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool autoMinimise {
-            get {
-                return ((bool)(this["autoMinimise"]));
-            }
-            set {
-                this["autoMinimise"] = value;
             }
         }
         
@@ -162,54 +56,6 @@ namespace H1Emu_Launcher.Properties {
             }
             set {
                 this["gameVersionString"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0")]
-        public int agreedToTOSIteration {
-            get {
-                return ((int)(this["agreedToTOSIteration"]));
-            }
-            set {
-                this["agreedToTOSIteration"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool developerMode {
-            get {
-                return ((bool)(this["developerMode"]));
-            }
-            set {
-                this["developerMode"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool steamEnabled {
-            get {
-                return ((bool)(this["steamEnabled"]));
-            }
-            set {
-                this["steamEnabled"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool firstToast {
-            get {
-                return ((bool)(this["firstToast"]));
-            }
-            set {
-                this["firstToast"] = value;
             }
         }
     }

@@ -144,39 +144,6 @@
                                    HorizontalAlignment="Center"
                                    Style="{DynamicResource TextBlockStyle}"/>
 
-                        <!-- Hyperlink to user authentication key website -->
-                        <TextBlock x:Name="discordInviteLink"
-                                   Grid.Row="2"
-                                   Margin="20,0,20,20"
-                                   HorizontalAlignment="Center"
-                                   Visibility="Collapsed"
-                                   Style="{DynamicResource TextBlockStyle}">
-
-                            <Hyperlink Click="DiscordInviteLinkClick"
-                                       FontWeight="Bold"
-                                       Style="{DynamicResource HyperLinkStyle}">
-    
-                                <TextBlock Text="https://discord.com/invite/h1emu"/>
-    
-                            </Hyperlink>
-
-                            <!-- Context menu to copy link -->
-                            <TextBlock.ContextMenu>
-                                <ContextMenu Style="{DynamicResource ContextMenuStyle}">
-                                    <MenuItem Click="DiscordInviteLinkCopy"
-                                              Header="{DynamicResource item193}"
-                                              Style="{DynamicResource CustomMenuItem}">
-                
-                                        <MenuItem.Icon>
-                                            <Path Data="{DynamicResource CopyIcon}"
-                                                  Fill="{Binding RelativeSource={RelativeSource Mode=Self}, Path=(TextElement.Foreground)}"
-                                                  Stretch="Uniform"/>
-                                        </MenuItem.Icon>
-                                    </MenuItem>
-                                </ContextMenu>
-                            </TextBlock.ContextMenu>
-                        </TextBlock>
-
                         <!-- Divider -->
                         <Rectangle Grid.Row="3"
                                    Margin="20,0,20,0"

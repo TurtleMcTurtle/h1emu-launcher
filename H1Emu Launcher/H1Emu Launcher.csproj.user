@@ -9,34 +9,7 @@
     </ApplicationDefinition>
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="SettingsPages\About.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="SettingsPages\AccountKey.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="SettingsPages\AssetPacks.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="SettingsPages\GameFiles.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="SettingsPages\Options.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="SettingsPages\BugReports.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="Windows\DisclaimerWindow.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Update="SteamFramePages\2FA.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="Windows\AddItemWindow.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="SteamFramePages\DownloadComplete.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Windows\LauncherWindow.xaml.cs">
@@ -46,15 +19,6 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Windows\MessageBoxWindow.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="Windows\SettingsWindow.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="Windows\InstallServerInline.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="Windows\SplashWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>
@@ -67,67 +31,7 @@
     <Resource Update="Language\StringResources.en-EN.xaml">
       <SubType>Designer</SubType>
     </Resource>
-    <Resource Update="Language\StringResources.se-SE.xaml">
-      <SubType>Designer</SubType>
-    </Resource>
-    <Resource Update="Language\StringResources.fr-FR.xaml">
-      <SubType>Designer</SubType>
-    </Resource>
-    <Resource Update="Language\StringResources.hr-HR.xaml">
-      <SubType>Designer</SubType>
-    </Resource>
-    <Page Update="SettingsPages\About.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="SettingsPages\AccountKey.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="SettingsPages\GameFiles.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="SettingsPages\Options.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="SettingsPages\BugReports.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Windows\DisclaimerWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Resource Update="Language\StringResources.zh-CN.xaml">
-      <SubType>Designer</SubType>
-    </Resource>
-    <Resource Update="Language\StringResources.tr-TR.xaml">
-      <SubType>Designer</SubType>
-    </Resource>
-    <Resource Update="Language\StringResources.ru-RU.xaml">
-      <SubType>Designer</SubType>
-    </Resource>
-    <Resource Update="Language\StringResources.pl-PL.xaml">
-      <SubType>Designer</SubType>
-    </Resource>
-    <Resource Update="Language\StringResources.bg-BG.xaml">
-      <SubType>Designer</SubType>
-    </Resource>
-    <Resource Update="Language\StringResources.de-DE.xaml">
-      <SubType>Designer</SubType>
-    </Resource>
-    <Resource Update="Language\StringResources.nl-NL.xaml">
-      <SubType>Designer</SubType>
-    </Resource>
-    <Resource Update="Language\StringResources.pt-PT.xaml">
-      <SubType>Designer</SubType>
-    </Resource>
-    <Resource Update="Language\StringResources.es-ES.xaml">
-      <SubType>Designer</SubType>
-    </Resource>
     <Page Update="SteamFramePages\2FA.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Windows\AddItemWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="SteamFramePages\DownloadComplete.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="SteamFramePages\DownloadStatus.xaml">
@@ -139,16 +43,7 @@
     <Page Update="SteamFramePages\Login.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Windows\UpdateWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
     <Page Update="Windows\MessageBoxWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Windows\SettingsWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Windows\SplashWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>

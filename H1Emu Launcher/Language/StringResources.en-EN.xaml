@@ -8,9 +8,9 @@
     <system:String x:Key="item4">Please wait</system:String>
     <system:String x:Key="item5">Updated Terms of Service</system:String>
     <system:String x:Key="item8">PLAY</system:String>
-    <system:String x:Key="item9">Please check you have selected the correct directory containing your game files.</system:String>
-    <system:String x:Key="item10">WARNING:</system:String>
-    <system:String x:Key="item11">You must own H1Z1: Just Survive on your Steam account in order to download. This project does not support piracy.</system:String>
+    <system:String x:Key="item9">Select your game folder again, or sign in with Steam to download the game.</system:String>
+    <system:String x:Key="item10">Set up Just Survive</system:String>
+    <system:String x:Key="item11">Already have the game? Select its folder below. The launcher applies the patches and starts the game, with no sign-in needed.</system:String>
     <system:String x:Key="item12">Join the Community at</system:String>
     <system:String x:Key="item13">Error launching game:</system:String>
     <system:String x:Key="item14">Game not found in selected directory.</system:String>
@@ -29,8 +29,8 @@
     <system:String x:Key="item31">JANUARY 2015</system:String>
     <system:String x:Key="item32">DECEMBER 2016</system:String>
     <system:String x:Key="item33">Are you sure you would like to cancel the download of H1Z1: Just Survive version</system:String>
-    <system:String x:Key="item34">Need to download Just Survive?</system:String>
-    <system:String x:Key="item35">Enter your Steam info on the left and hit the arrow to get started!</system:String>
+    <system:String x:Key="item34">Downloading the game?</system:String>
+    <system:String x:Key="item35">Sign in with Steam. Keep your email or Steam app handy for the Steam Guard code.</system:String>
     <system:String x:Key="item36">Please make sure to fill in the Username and Password boxes.</system:String>
     <system:String x:Key="item37">Successfully downloaded H1Z1: Just Survive version</system:String>
     <system:String x:Key="item38">Successfully cancelled the download of H1Z1: Just Survive version</system:String>
@@ -45,15 +45,15 @@
     <system:String x:Key="item47">Click here to download and install the latest stable build of the server.</system:String>
     <system:String x:Key="item48">Checking for updates...</system:String>
     <system:String x:Key="item49">Some information may be missing.</system:String>
-    <system:String x:Key="item50">Please make sure your emails are open for the 2-Auth code after logging into your Steam account.</system:String>
-    <system:String x:Key="item51">Please select a folder where you would like to download the game to.</system:String>
+    <system:String x:Key="item50">Need to download it? Select an empty folder below, then sign in with Steam. The launcher downloads H1Z1: Just Survive from Steam's depot, applies the patches and starts the game. Your Steam account must own the game. This project does not support piracy.</system:String>
+    <system:String x:Key="item51">Select your existing Just Survive folder, or an empty folder to download the game into.</system:String>
     <system:String x:Key="item52">You don't seem to have the server files installed.\n\nWould you like to install them now and continue? If so, choose either the Latest or Stable build.</system:String>
     <system:String x:Key="item53">Error launching server:</system:String>
     <system:String x:Key="item54">Downloading...</system:String>
     <system:String x:Key="item55">Using app branch: {0}</system:String>
     <system:String x:Key="item56">Processing depot: {0}</system:String>
     <system:String x:Key="item57">Pre-allocating space...</system:String>
-    <system:String x:Key="item58">Game version not supported by H1Emu.\n\nPlease remember to use the game version 22nd December 2016.\n\nYou can use this launcher to download the required version on the main page with your Steam account that has Just Survive ownership, or alternatively, source the game files from elsewhere.</system:String>
+    <system:String x:Key="item58">This game version is not supported.\n\nThe launcher needs the version from 22nd December 2016. Select a folder that has it, or sign in with Steam to download it.</system:String>
     <system:String x:Key="item59">Username...</system:String>
     <system:String x:Key="item60">Password...</system:String>
     <system:String x:Key="item61">View full details of the update...</system:String>
@@ -79,7 +79,7 @@
     <system:String x:Key="item81">Please approve the Steam login from your Steam mobile app.</system:String>
     <system:String x:Key="item84">Couldn't find any depots to download for app {0}</system:String>
     <system:String x:Key="item85">Depot {0} not listed for app {1}</system:String>
-    <system:String x:Key="item89">The selected directory is not empty.\n\nWould you like to continue anyway?</system:String>
+    <system:String x:Key="item89">This folder is not empty and doesn't contain the supported version of Just Survive (22nd December 2016).\n\nDo you want to download the game into it? Existing game files may be overwritten.</system:String>
     <system:String x:Key="item91">Processing...</system:String>
     <system:String x:Key="item92">OK</system:String>
     <system:String x:Key="item95">There was an error installing the 2015 patch:</system:String>
@@ -216,4 +216,12 @@
     <system:String x:Key="item235">This asset pack name already exists in the asset pack list.</system:String>
     <system:String x:Key="item236">Querying asset pack URL...</system:String>
     <system:String x:Key="item237">Calculating download size...</system:String>
+    <system:String x:Key="item300">No server address is configured in this build of the launcher.</system:String>
+    <system:String x:Key="item301">The launcher is already running.</system:String>
+    <system:String x:Key="item302">Change game folder...</system:String>
+    <system:String x:Key="item303">Open game folder</system:String>
+    <system:String x:Key="item304">Select your game folder, or where to download it</system:String>
+    <system:String x:Key="item305">The game isn't in this folder. It will be downloaded here when you sign in with Steam.</system:String>
+    <system:String x:Key="item306">Settings</system:String>
+    <system:String x:Key="item307">Select folder</system:String>
 </ResourceDictionary>
